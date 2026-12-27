@@ -314,7 +314,25 @@ const menus = {
     profession: {
         title: "Choose a profession:",
         path: "./icons/Professions/",
-        options: ["Academic", "Aristocrat", "Bureaucrat", "Capitalist", "Clergyperson", "Clerk", "Engineer", "Farmer", "Laborer", "Machinist", "Officer", "Peasant", "Serviceperson", "Shopkeeper", "Slave", "Unemployed"]
+        options: ["Academic", "Aristocrat", "Bureaucrat", "Capitalist", "Clergyperson", "Clerk", "Engineer", "Farmer", "Laborer", "Machinist", "Officer", "Peasant", "Serviceperson", "Shopkeeper", "Slave", "Unemployed"],
+        descriptions: [
+            "Researchers, doctors, lawyers and other educated professionals studying and teaching in academic institutions. Politically, they are at the forefront of the Intelligentsia.",
+            "Wealthy landowners, old money with old connections. They exclusively work in manor house buildings, where they own farms and plantations. They contribute some of their profits to the investment pool. Their political interests are represented as the Landowners.",
+            "Officials responsible for administration of government functions and infrastructure. Politically, they tend to align with the Intelligentsia or Petite Bourgeoisie.",
+            "Captains of industry, new money for a new era. They exclusively work in financial district buildings, where they own mines and manufacturies. They contribute some of their profits to the investment pool. Their political interests are represented as the Industrialists.",
+            "Priests, scholars and other religious leaders tending to the spiritual needs of the rural population. Politically, they are the backbone of the Devout.",
+            "Lower-ranking office workers performing administrative tasks in government, infrastructure and shops. Commonly part of the Petite Bourgeoisie, although some join Trade Unions.",
+            "Inventors and designers of technical solutions, working with advanced machinery in sectors like manufacturing, mining and construction. Some support the Industrialists or Petty Bourgeoisie, while others join Trade Unions.",
+            "Sharecroppers, smallholders and others who make a stable but scant living producing food or growing cash crops. Most see their interests represented as the Rural Folk.",
+            "Day laborers, farmhands and others with little to no employment security, performing whatever work is available throughout society. They are usually not engaged in politics, but may get involved through Trade Unions.",
+            "Manual workers with stable employment operating machinery in manufacturies, mines, mechanized farms and other sectors. Politically, they tend to be a driving force in the Trade Unions.",
+            "Commissioned officers commanding the nation's military forces in the army and navy. Politically, they represent the upper echelons of the Armed Forces.",
+            "Subsistence farmers found only in subsistence buildings, where they produce agricultural and simple manufactured products they use mostly for their own needs. They rely on subsistence output for survival and play only a limited role in the market economy. They tend to be politically unaligned.",
+            "Soldiers and sailors making up the bulk of the nation's military personnel. They commonly align politically with their role as part of the Armed Forces.",
+            "Owners and managers of stores, selling wares to customers in cities. They usually fall within the Petite Bourgeoisie politically.",
+            "Treated not as a person but as property, performing forced labor in various sectors in countries where slavery is permitted. Due to their status, they are not allowed to participate in politics.",
+            "You, reading this, most likely."
+        ]
     },
     religion: {
         title: "Choose a religion:",
@@ -374,6 +392,7 @@ function generateMenus(menus) {
         if (!menu.options.length)
             throw new Error(`Menu "${id}" has no options.`)
         window.selectedMenus[id] = menu.options[0]
+        i = 0
         menu.options.forEach((name, index) => {
             const button = document.createElement("button")
             button.className = "menuButton"
@@ -385,6 +404,9 @@ function generateMenus(menus) {
             const text = document.createElement("div")
             text.textContent = name
             button.append(icon, text)
+            if (menu.descriptions) {
+                button.title = menu.descriptions[i]
+            }
             grid.appendChild(button)
             button.addEventListener("click", () => {
                 grid.querySelector(".selected")?.classList.remove("selected")
@@ -392,6 +414,7 @@ function generateMenus(menus) {
                 window.selectedMenus[id] = name
                 window.updateInterestGroups()
             })
+            i++
         })
     }
 }
